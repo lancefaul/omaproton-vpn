@@ -66,3 +66,7 @@ finding answered, at most three rounds.
 
 A lesson lands here in the same commit as the fix: a sign-in or CLI behaviour, a Proton library
 change that broke something. Never general advice, and never anything personal.
+
+## Audits
+
+**Audits:** untangle not yet (counted from 2026-11-07); state-machine-audit not yet (counted from 2026-11-07). Update with the area and date after each run (`untangle-codebase`, `state-machine-audit`); the monthly `audit-due` check reads this line.
