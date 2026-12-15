@@ -24,9 +24,18 @@ line of a VPN widget), so this fork is where changes live.
   security-key and no-2FA accounts when hardcoded), and an exit code of 0 is not "signed in" until an
   `info` probe confirms an account; until then the panel holds `_confirmingSignIn`. Passwords never go
   on a command line where other processes can read them.
-- **No test suite.** Check with `omarchy-shell io.github.grichard99.omaproton-vpn debug` (state as
-  JSON, no account details) and `protonvpn info`; read the panel's own status line. Upstream's
-  `RELEASING.md` describes their branches, not this fork's.
+- **One IPC handler per target.** The bar builds `Panel.qml` once per monitor, so its `IpcHandler`
+  registered twice and logged "another handler is registered" on every shell restart. The plugin's
+  service, `IpcRegistry.qml` (manifest kind `service`), has **one job**: list the panels
+  (`ipcWidgets`) and name the first live one `ipcOwner`; the handler is `enabled` only on that panel.
+  Never put VPN state in it (that stays in `Service.qml`, a private child of each panel). The
+  `ipc-join` block in `Panel.qml` is what `tests/ipc-owner.sh` runs; see `docs/state-machines.md`.
+- **One test, `tests/ipc-owner.sh`** (off-screen Quickshell in a scratch HOME; no VPN, login or
+  keyring touched; ~20 s). It runs `Panel.qml`'s own `enabled` line and `ipc-join` block in
+  stand-ins, so it can't see how the real panel finds its service. For the rest, check with
+  `omarchy-shell io.github.grichard99.omaproton-vpn debug` (state as JSON, no account details) and
+  `protonvpn info`; read the panel's own status line. Upstream's `RELEASING.md` describes their
+  branches, not this fork's.
 - Plugin-wide lessons (reloading, settings, testing a shell plugin) are in the user-level
   `omarchy-plugin-dev` skill.
 

@@ -14,6 +14,25 @@ Panel {
   ipcTarget: "io.github.grichard99.omaproton-vpn"
   manageIpc: false
 
+  // IpcRegistry.qml, the plugin's service: names which bar's panel answers
+  // IPC (the bar builds this file once per monitor).
+  readonly property var service: bar && bar.shell ? bar.shell.serviceFor(moduleName) : null
+  // The service a panel joined, kept because `service` may already read null
+  // while this panel is destroyed, and a panel whose service changes leaves
+  // the old one first, so it is never listed (owning the target, handler off)
+  // where it can't answer.
+  // ipc-join:begin (tests/ipc-owner.sh runs these lines as they are)
+  property var ipcService: null
+  function joinIpc() {
+    if (ipcService && ipcService !== service) ipcService.leaveIpc(root)
+    ipcService = service
+    if (service) service.joinIpc(root)
+  }
+  onServiceChanged: joinIpc()
+  Component.onCompleted: joinIpc()
+  Component.onDestruction: if (ipcService) ipcService.leaveIpc(root)
+  // ipc-join:end
+
   // One keyboard cursor walks every section top to bottom. Each section has a
   // name, a row count, and its own index property; sectionList() says which
   // ones exist right now.
@@ -926,6 +945,7 @@ Panel {
 
   IpcHandler {
     target: root.ipcTarget
+    enabled: root.service !== null && root.service.ipcOwner === root
     function open(): void { root.open() }
     function close(): void { root.close() }
     function show(): void { root.open() }

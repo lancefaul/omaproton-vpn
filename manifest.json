@@ -7,9 +7,11 @@
   "license": "MIT",
   "description": "Proton VPN, built for Omarchy. No terminal: one click to connect, a world map of cities, Kill Switch, in a widget that wears every Omarchy theme.",
   "kinds": [
+    "service",
     "bar-widget"
   ],
   "entryPoints": {
+    "service": "IpcRegistry.qml",
     "barWidget": "Panel.qml"
   },
   "barWidget": {
