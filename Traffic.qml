@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import "Contrast.js" as Contrast
 
 // Tunnel throughput: two rates, a 60-second sparkline, session totals.
@@ -22,11 +23,11 @@ Item {
   property real sessionTx: 0
   property int uptimeSec: 0
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   // What the chart is drawn on, for the contrast of the caption and the
   // upload line (Contrast.js): the panel passes its own surface.
-  property color background: Color.popups.background
+  property color background: Commons.Color.popups.background
   readonly property string surface: String(background)
   readonly property color dim: Contrast.ensureContrastOn(Qt.darker(foreground, 1.55), [surface], 4.5)
   // The upload line was the foreground at 0.7: that colour, held to 3:1.

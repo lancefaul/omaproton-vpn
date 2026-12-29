@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 import "World.js" as World
 import "Contrast.js" as Contrast
 
@@ -24,10 +25,10 @@ Item {
   // {code, city, lat, lon} for the connected server, or null.
   property var current: null
   property bool connected: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   // The map is drawn on this; the panel passes its own surface.
-  property color background: Color.popups.background
+  property color background: Commons.Color.popups.background
   // Land is the foreground at 0.10 over the background (the Shape below).
   readonly property string landSurface: Contrast.over(foreground, 0.10, String(background))
   // A city dot is a control, so it holds 3:1 on land and on sea. It was the
@@ -192,7 +193,7 @@ Item {
     width: labelText.implicitWidth + Style.space(8)
     height: labelText.implicitHeight + Style.space(4)
     radius: Style.cornerRadius > 0 ? Style.space(3) : 0
-    color: Style.controlFill(false, true, root.foreground, Color.accent)
+    color: Style.controlFill(false, true, root.foreground, Commons.Color.accent)
     border.color: Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.35)
     border.width: 1
     x: Math.max(0, Math.min(root.width - width, dotX + 9))

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "Contrast.js" as Contrast
@@ -110,8 +111,8 @@ Panel {
   // Row 0 inside a drill is "Fastest in <country>"; real servers follow it.
   readonly property int serverRowCount: drilled ? vpn.servers.length + 1 : 0
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // ── Contrast ────────────────────────────────────────────────────────────
@@ -120,14 +121,14 @@ Panel {
   // dimmed colour is computed as it lands, over the surface under it, and
   // pushed only as far as WCAG asks: 4.5:1 for text, 3:1 for icons and state
   // marks. Colours that already pass come back unchanged (Contrast.js).
-  readonly property string surface: String(Color.popups.background)
+  readonly property string surface: String(Commons.Color.popups.background)
   // A row under the cursor, and a boxed section (the nudge, the editor).
   readonly property string hoverSurface: {
-    var f = Style.hoverFillFor(foreground, Color.accent)
+    var f = Style.hoverFillFor(foreground, Commons.Color.accent)
     return Contrast.over(f, f.a, surface)
   }
   readonly property string boxSurface: {
-    var f = Style.controlFill(false, false, foreground, Color.accent)
+    var f = Style.controlFill(false, false, foreground, Commons.Color.accent)
     return Contrast.over(f, f.a, surface)
   }
   readonly property var textSurfaces: [surface, hoverSurface, boxSurface]
@@ -155,11 +156,11 @@ Panel {
   // see-through bar shows the wallpaper, which can't be measured, and the
   // shell has already picked barForeground to stand out from it: there the
   // old dim-at-0.6 stays.
-  readonly property string barSurface: String(bar ? bar.background : Color.bar.background)
+  readonly property string barSurface: String(bar ? bar.background : Commons.Color.bar.background)
   readonly property color barIconColor: {
     if (vpn.connected) return barForeground
     var d = Qt.darker(barForeground, 1.55)
-    var b = bar ? bar.background : Color.bar.background
+    var b = bar ? bar.background : Commons.Color.bar.background
     if ((bar && bar.transparent) || b.a < 1) return Qt.rgba(d.r, d.g, d.b, 0.6)
     return Contrast.ensureContrastOn(Contrast.over(d, 0.6, barSurface), [barSurface], 3.0)
   }
@@ -174,9 +175,9 @@ Panel {
 
   function themeColor(name) {
     var n = String(name || "")
-    if (n === "" || n === "accent") return Color.accent
+    if (n === "" || n === "accent") return Commons.Color.accent
     var v = themePalette[n]
-    return v ? v : Color.accent
+    return v ? v : Commons.Color.accent
   }
 
   function loadPalette(raw) {
@@ -191,7 +192,7 @@ Panel {
 
   FileView {
     id: paletteFile
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: false
     printErrors: false
     onLoaded: root.loadPalette(text())
@@ -201,7 +202,7 @@ Panel {
   // A theme switch reaches the shell as a new accent or foreground; the
   // symlink under it has changed by then, so re-read the palette too.
   Connections {
-    target: Color
+    target: Commons.Color
     function onAccentChanged() { paletteFile.reload() }
     function onForegroundChanged() { paletteFile.reload() }
     function onBackgroundChanged() { paletteFile.reload() }
@@ -1478,8 +1479,8 @@ Panel {
             width: parent.width
             implicitHeight: nudgeContent.implicitHeight + Style.space(20)
             radius: Style.cornerRadius
-            color: Style.controlFill(false, false, root.foreground, Color.accent)
-            borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+            color: Style.controlFill(false, false, root.foreground, Commons.Color.accent)
+            borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
 
             Column {
               id: nudgeContent
@@ -1879,8 +1880,8 @@ Panel {
               width: parent.width
               implicitHeight: editorColumn.implicitHeight + Style.space(20)
               radius: Style.cornerRadius
-              color: Style.controlFill(false, false, root.foreground, Color.accent)
-              borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+              color: Style.controlFill(false, false, root.foreground, Commons.Color.accent)
+              borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
 
               Column {
                 id: editorColumn
